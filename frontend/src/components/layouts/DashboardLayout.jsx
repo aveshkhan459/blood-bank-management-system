@@ -200,15 +200,16 @@ const DashboardLayout = ({ userRole = "donor" }) => {
       let attempt = 0;
 
       while (attempt < maxRetries) {
-        try {
+          try {
+  const apiUrl = `${import.meta.env.VITE_API_URL || ""}/api/auth/profile`;
 
-          const apiUrl = `${import.meta.env.VITE_API_URL || ""}/api/auth/profile`;
-          const res = await fetch(apiUrl, {
-          const res = await fetch("/api/auth/profile", {
-            headers: { Authorization: `Bearer ${token}` },
-          });
+  const res = await fetch(apiUrl, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
-          if (res.ok) {
+  if (res.ok) {
             const data = await res.json();
             const user = data.user;
 
@@ -375,7 +376,7 @@ const DashboardLayout = ({ userRole = "donor" }) => {
                 className="font-medium block text-sm"
                 style={{ color: theme.primary[700] }}
               >
-                {userData?.name || userData.fullName || "User"}
+                {userData?.name || userData?.fullName || "User"}
               </span>
               <span
                 className="text-xs capitalize"
